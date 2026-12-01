@@ -1,0 +1,11 @@
+project: savantenvs/mangos-tbc
+target: fuzz-auth-socket
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-auth-socket/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_auth_socket
+    libfuzzer: true
+    timeout: 5

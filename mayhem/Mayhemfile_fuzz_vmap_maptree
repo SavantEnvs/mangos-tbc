@@ -1,0 +1,11 @@
+project: savantenvs/mangos-tbc
+target: fuzz-vmap-maptree
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-vmap-maptree/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_vmap_maptree
+    libfuzzer: true
+    timeout: 5

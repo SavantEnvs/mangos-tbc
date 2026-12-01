@@ -1,0 +1,11 @@
+project: savantenvs/mangos-tbc
+target: fuzz-mpq-archive
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-mpq-archive/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_mpq_archive
+    libfuzzer: true
+    timeout: 5

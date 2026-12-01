@@ -1,0 +1,11 @@
+project: savantenvs/mangos-tbc
+target: fuzz-util-strings
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-util-strings/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_util_strings
+    libfuzzer: true
+    timeout: 5

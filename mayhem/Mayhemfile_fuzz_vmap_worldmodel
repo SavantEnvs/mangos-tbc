@@ -1,0 +1,11 @@
+project: savantenvs/mangos-tbc
+target: fuzz-vmap-worldmodel
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-vmap-worldmodel/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_vmap_worldmodel
+    libfuzzer: true
+    timeout: 5
